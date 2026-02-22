@@ -10,14 +10,18 @@ export default function ChatArea() {
 
   if (!activeChat) return <EmptyChat />;
 
-  const isTyping = typingUsers.has(activeChat);
-  const recipient = users.find((u) => u._id === activeChat);
+  // Build typing names array
+  const typingNames = [];
+  for (const typerId of typingUsers) {
+    const u = users.find((u) => u._id === typerId);
+    if (u) typingNames.push(u.name);
+  }
 
   return (
     <div className="flex flex-col h-full bg-white">
       <ChatHeader />
       <MessageList />
-      {isTyping && recipient && <TypingIndicator userName={recipient.name} />}
+      {typingNames.length > 0 && <TypingIndicator names={typingNames} />}
       <MessageInput />
     </div>
   );

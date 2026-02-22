@@ -4,7 +4,7 @@ import Avatar from '../common/Avatar';
 
 function UserListItem({ user, onSelect }) {
   const { activeChat, onlineUserIds } = useChat();
-  const isActive = activeChat === user._id;
+  const isActive = activeChat?.type === 'user' && activeChat?.id === user._id;
   const isOnline = onlineUserIds.has(user._id);
 
   return (

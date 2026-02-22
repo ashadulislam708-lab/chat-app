@@ -7,7 +7,7 @@ import LoadingSpinner from '../common/LoadingSpinner';
 
 export default function MessageList() {
   const { user } = useAuth();
-  const { messages, messagesLoading, hasMoreMessages, loadMoreMessages } = useChat();
+  const { messages, messagesLoading, hasMoreMessages, loadMoreMessages, activeChat, users } = useChat();
   const bottomRef = useRef(null);
   const topRef = useRef(null);
   const containerRef = useRef(null);
@@ -24,7 +24,7 @@ export default function MessageList() {
   // Reset initial load flag when conversation changes
   useEffect(() => {
     isInitialLoad.current = true;
-  }, []);
+  }, [activeChat?.type, activeChat?.id]);
 
   // Intersection observer for lazy loading
   const topObserver = useCallback(
@@ -59,6 +59,14 @@ export default function MessageList() {
     groupedMessages.push({ type: 'message', data: msg, key: msg._id || msg.tempId });
   }
 
+  // Lookup sender name for group messages
+  const getSenderName = (msg) => {
+    if (activeChat?.type !== 'group') return undefined;
+    if (msg.senderId === user._id) return undefined;
+    const sender = users.find((u) => u._id === msg.senderId);
+    return sender?.name;
+  };
+
   return (
     <div ref={containerRef} className="flex-1 overflow-y-auto px-4 py-4">
       {/* Load more trigger */}
@@ -89,6 +97,7 @@ export default function MessageList() {
             key={item.key}
             message={item.data}
             isOwn={item.data.senderId === user._id}
+            senderName={getSenderName(item.data)}
           />
         );
       })}

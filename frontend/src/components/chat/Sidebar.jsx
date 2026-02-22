@@ -1,9 +1,15 @@
+import { useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
+import { useChat } from '../../hooks/useChat';
 import Avatar from '../common/Avatar';
 import UserList from './UserList';
+import GroupList from './GroupList';
+import CreateGroupModal from './CreateGroupModal';
 
 export default function Sidebar({ onUserSelect }) {
   const { user, logout } = useAuth();
+  const { activeTab, setActiveTab } = useChat();
+  const [showCreateGroup, setShowCreateGroup] = useState(false);
 
   return (
     <div className="flex flex-col h-full bg-white border-r border-gray-200">
@@ -16,13 +22,48 @@ export default function Sidebar({ onUserSelect }) {
         </div>
       </div>
 
-      {/* Search / label */}
-      <div className="px-4 py-3 border-b border-gray-100">
-        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Conversations</h2>
+      {/* Tabs */}
+      <div className="flex border-b border-gray-200">
+        <button
+          onClick={() => setActiveTab('dms')}
+          className={`flex-1 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
+            activeTab === 'dms'
+              ? 'text-blue-600 border-b-2 border-blue-600'
+              : 'text-gray-500 hover:text-gray-700'
+          }`}
+        >
+          DMs
+        </button>
+        <button
+          onClick={() => setActiveTab('groups')}
+          className={`flex-1 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
+            activeTab === 'groups'
+              ? 'text-blue-600 border-b-2 border-blue-600'
+              : 'text-gray-500 hover:text-gray-700'
+          }`}
+        >
+          Groups
+        </button>
       </div>
 
-      {/* User list */}
-      <UserList onUserSelect={onUserSelect} />
+      {/* Create Group button (shown on groups tab) */}
+      {activeTab === 'groups' && (
+        <div className="px-4 py-2 border-b border-gray-100">
+          <button
+            onClick={() => setShowCreateGroup(true)}
+            className="w-full py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
+          >
+            + Create Group
+          </button>
+        </div>
+      )}
+
+      {/* List */}
+      {activeTab === 'dms' ? (
+        <UserList onUserSelect={onUserSelect} />
+      ) : (
+        <GroupList onGroupSelect={onUserSelect} />
+      )}
 
       {/* Logout button */}
       <div className="border-t border-gray-200 p-4">
@@ -33,6 +74,8 @@ export default function Sidebar({ onUserSelect }) {
           Log Out
         </button>
       </div>
+
+      {showCreateGroup && <CreateGroupModal onClose={() => setShowCreateGroup(false)} />}
     </div>
   );
 }

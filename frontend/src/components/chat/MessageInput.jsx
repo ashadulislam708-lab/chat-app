@@ -42,12 +42,13 @@ export default function MessageInput() {
   };
 
   // Focus input when chat changes
+  const chatKey = activeChat ? `${activeChat.type}_${activeChat.id}` : null;
   useEffect(() => {
-    if (activeChat) {
+    if (chatKey) {
       inputRef.current?.focus();
     }
     setText('');
-  }, [activeChat]);
+  }, [chatKey]);
 
   return (
     <div className="border-t border-gray-200 bg-white px-4 py-3">

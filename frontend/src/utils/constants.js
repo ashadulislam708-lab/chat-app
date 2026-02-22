@@ -13,6 +13,14 @@ export const SOCKET_EVENTS = {
   USER_OFFLINE: 'user_offline',
   TYPING_INDICATOR: 'typing_indicator',
   MESSAGE_SENT: 'message_sent',
+  // Group events
+  RECEIVE_GROUP_MESSAGE: 'receive_group_message',
+  GROUP_TYPING: 'group_typing',
+  GROUP_TYPING_INDICATOR: 'group_typing_indicator',
+  GROUP_CREATED: 'group_created',
+  GROUP_ADDED: 'group_added',
+  LEAVE_GROUP: 'leave_group',
+  GROUP_MEMBER_LEFT: 'group_member_left',
 };
 
 export const VALIDATION = {

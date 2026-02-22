@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { formatMessageTime } from '../../utils/formatters';
 
-function MessageBubble({ message, isOwn }) {
+function MessageBubble({ message, isOwn, senderName }) {
   return (
     <div className={`flex ${isOwn ? 'justify-end' : 'justify-start'} mb-2`}>
       <div
@@ -11,6 +11,9 @@ function MessageBubble({ message, isOwn }) {
             : 'bg-gray-200 text-gray-900 rounded-bl-md'
         }`}
       >
+        {senderName && !isOwn && (
+          <p className="text-xs font-semibold text-blue-600 mb-0.5">{senderName}</p>
+        )}
         <p className="text-sm whitespace-pre-wrap">{message.content}</p>
         <p
           className={`text-xs mt-1 ${

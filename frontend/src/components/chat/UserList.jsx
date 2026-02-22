@@ -6,7 +6,7 @@ export default function UserList({ onUserSelect }) {
   const { users, usersLoading, onlineUserIds, selectChat } = useChat();
 
   const handleSelect = (userId) => {
-    selectChat(userId);
+    selectChat('user', userId);
     onUserSelect?.();
   };
 
